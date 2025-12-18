@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFD6BA">
+    <title>Philippine Ethnic Groups</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇵🇭</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-asia"></i>
+                    <h1>Philippine<span>Ethnic</span></h1>
+                </div>
+                
+                <button class="menu-toggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#browse" class="nav-link"><i class="fas fa-search"></i> Browse</a></li>
+                        <li><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li class="auth-section">
+                            <div id="auth-buttons">
+                                <button class="btn btn-outline btn-sm" id="login-btn"><i class="fas fa-sign-in-alt"></i> Admin Login</button>
+                            </div>
+                            <div id="admin-section" style="display: none;">
+                                <span id="admin-name"></span>
+                                <button class="btn btn-outline btn-sm" id="admin-panel-btn"><i class="fas fa-cog"></i> Panel</button>
+                                <button class="btn btn-danger btn-sm" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h2>Discover the Rich Cultural Diversity of the Philippines</h2>
+                        <p>Explore the unique traditions, languages, and heritage of various ethnic groups across the Philippine archipelago.</p>
+                        <div class="hero-buttons">
+                            <a href="#browse" class="btn btn-primary"><i class="fas fa-search"></i> Explore Ethnic Groups</a>
+                            <a href="#about" class="btn btn-secondary"><i class="fas fa-info-circle"></i> Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Ethnic Groups</h2>
+                    <p>Discover some of the most prominent ethnic groups in the Philippines</p>
+                </div>
+                
+                <div id="featured-groups" class="ethnic-grid">
+                    <!-- Featured groups will be loaded here -->
+                    <div class="loading"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Browse Section -->
+        <section id="browse" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Browse Ethnic Groups</h2>
+                    <p>Explore all ethnic groups in our database</p>
+                </div>
+                
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search ethnic groups...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="region-filter">
+                            <option value="">All Regions</option>
+                            <option value="Luzon">Luzon</option>
+                            <option value="Visayas">Visayas</option>
+                            <option value="Mindanao">Mindanao</option>
+                        </select>
+                        <select id="sort-filter">
+                            <option value="name">Sort by Name</option>
+                            <option value="population">Sort by Population</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="all-groups" class="ethnic-grid">
+                    <!-- All groups will be loaded here -->
+                    <div class="loading"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="about-content">
+                    <h2>About Philippine Ethnic Groups</h2>
+                    <div class="about-text">
+                        <p>The Philippines is home to a rich tapestry of ethnic groups, each with unique traditions, languages, and cultural practices. This platform aims to preserve and celebrate this diversity.</p>
+                        <p>Our mission is to provide accurate information about the various ethnic communities across the archipelago, fostering understanding and appreciation for the cultural heritage of the Philippines.</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3>10+</h3>
+                            <p>Ethnic Groups</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-language"></i>
+                            <h3>100+</h3>
+                            <p>Languages</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h3>3</h3>
+                            <p>Main Regions</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-mountain"></i>
+                            <h3>7,000+</h3>
+                            <p>Islands</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="admin-panel" class="section">
+            <div class="container">
+                <div class="admin-header">
+                    <h2>Admin Panel</h2>
+                    <div class="admin-info">
+                        <p>Welcome, <span id="current-admin"></span>!</p>
+                    </div>
+                </div>
+                
+                <div class="admin-actions">
+                    <button class="btn btn-primary" id="add-group-btn"><i class="fas fa-plus"></i> Add New Ethnic Group</button>
+                    <button class="btn btn-secondary" id="manage-groups-btn"><i class="fas fa-list"></i> Manage Groups</button>
+                </div>
+                
+                <div id="admin-content">
+                    <!-- Admin content will be loaded here -->
+                    <div class="empty-state">
+                        <i class="fas fa-users-cog"></i>
+                        <h3>Admin Panel</h3>
+                        <p>Select an action above to manage ethnic groups</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Group Detail Modal -->
+        <div id="group-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div id="modal-body">
+                    <!-- Group details will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="login-container">
+                    <h2><i class="fas fa-lock"></i> Admin Login</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" required placeholder="Enter username">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <div class="login-note">
+                        <p><strong>Default credentials:</strong></p>
+                        <p>Username: admin</p>
+                        <p>Password: admin123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add/Edit Group Form -->
+        <div id="group-form-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="form-container">
+                    <h2 id="form-title">Add New Ethnic Group</h2>
+                    <form id="ethnic-group-form">
+                        <input type="hidden" id="edit-id">
+                        
+                        <div class="form-group">
+                            <label for="group-name">Ethnic Group Name *</label>
+                            <input type="text" id="group-name" required placeholder="e.g., Tagalog">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="group-description">Description *</label>
+                            <textarea id="group-description" rows="3" required placeholder="Describe the ethnic group..."></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="group-population">Population</label>
+                                <input type="text" id="group-population" placeholder="e.g., 30 million">
+                            </div>
+                            <div class="form-group">
+                                <label for="group-region">Region *</label>
+                                <select id="group-region" required>
+                                    <option value="">Select Region</option>
+                                    <option value="Luzon">Luzon</option>
+                                    <option value="Visayas">Visayas</option>
+                                    <option value="Mindanao">Mindanao</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="group-language">Language *</label>
+                            <input type="text" id="group-language" required placeholder="e.g., Tagalog, Filipino">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="group-culture">Culture</label>
+                            <textarea id="group-culture" rows="3" placeholder="Describe cultural aspects..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="group-traditions">Traditions</label>
+                            <textarea id="group-traditions" rows="3" placeholder="Describe traditions and festivals..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="group-image">Image URL</label>
+                            <input type="url" id="group-image" placeholder="https://example.com/image.jpg">
+                            <small>Leave empty for default image</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="group-featured"> Featured Group
+                            </label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="form-submit-btn">Add Ethnic Group</button>
+                            <button type="button" class="btn btn-secondary" id="form-cancel-btn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-globe-asia"></i>
+                    <h3>Philippine<span>Ethnic</span></h3>
+                </div>
+                <p>Preserving and celebrating the cultural diversity of the Philippines</p>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#browse">Browse</a>
+                    <a href="#about">About</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p class="copyright">&copy; 2023 Philippine Ethnic Groups. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
